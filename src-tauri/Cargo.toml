@@ -1,0 +1,39 @@
+[package]
+name = "weapon_ocr"
+version = "3.0.0"
+description = "WeaponOCR — поиск номеров оружия в отсканированных документах"
+edition = "2021"
+
+[[bin]]
+name = "WeaponOCR"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["custom-protocol", "image-png", "image-ico"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tiff", "webp", "gif", "ico"] }
+rfd = "0.15"
+rayon = "1"
+md-5 = "0.10"
+walkdir = "2"
+strsim = "0.11"
+regex = "1"
+anyhow = "1"
+open = "5"
+base64 = "0.22"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+# unwind (не abort): сбой на одном файле перехватывается и не роняет программу.
+debug = "line-tables-only"
+split-debuginfo = "packed"
+
+[profile.dev.package."*"]
+opt-level = 2

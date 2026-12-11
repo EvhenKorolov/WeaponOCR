@@ -1,0 +1,16 @@
+# сборка
+/target
+/src-tauri/target
+/src-tauri/gen
+*.pdb
+WeaponOCR.exe
+
+# данные пользователя: кэш распознавания, настройки, эмблема, журнал сбоев
+/data
+weaponocr_cache.json
+weaponocr_config.json
+weaponocr_crash.log
+ocr_cache.json
+ocr_config.json
+.env
+*.xlsx
